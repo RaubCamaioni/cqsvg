@@ -16,10 +16,7 @@ RUN . /root/mambaforge/bin/activate \
     && . /root/.bashrc \
     && mamba create -y -n cq python \
     && mamba activate cq \
-    && mamba install -y -c CadQuery \
-        cadquery=master \
-    && mamba install -y -c CadQuery \
-        cq-editor=master \
+    && mamba install -y -c CadQuery cadquery=master \
     && mamba clean -a -y
 
 RUN echo "source /root/mambaforge/bin/activate" >> /root/.bashrc

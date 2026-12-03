@@ -1,4 +1,4 @@
-from cadquery import Solid, Face
+from cadquery import Solid, Face, Workplane
 from cadquery.occ_impl import shapes
 from typing import List
 from pathlib import Path
@@ -27,13 +27,18 @@ def loftz(f: Face, d: float):
     return loft_faces(f, f.translate(cq.Vector(0, 0, d)))
 
 
-def cut(subject: Solid, tool: Solid):
+def cut(subject: Workplane, tool: Solid):
     return subject.cut(tool)
 
 
+def fuse(subject: Workplane, tool: Solid):
+    return subject.union(tool)
+
+
 def main(svg_file: Path):
-    scale = (0.9, 0.9)
+    scale = (88.9 * 0.95, 63.5 * 0.95)
     tile = (1, 1)
+    height = 1
 
     print("creating faces")
     faces = svg_pattern(
@@ -44,13 +49,15 @@ def main(svg_file: Path):
         thickness=0.01,
     )
 
+    reverse = False
+
     # face_solids = [loftz(f.translate((0, 0, 0.01)), -0.1) for f in faces]
     print("creating solids")
-    face_solids = [f.translate((0, 0, 0.01)).thicken(0.1) for f in faces]
+    face_solids = [f.translate((0, 0, 0)).thicken(height) for f in faces]
 
     print("cuting block")
-    back_place = cq.Workplane("XY").rect(1, 1).extrude(-0.12)
-    solid = reduce(cut, face_solids, back_place).rotate((0, 0, 0), (0, 0, 1), 180)
+    back_place = cq.Workplane("XY").rect(*scale).extrude(height)
+    solid = reduce(fuse, face_solids, back_place).rotate((0, 0, 0), (0, 1, 0), 180)
 
     stl_file = (
         f"/workspaces/cqsvg/stl_files/{'{}'}_{int(time.time())}_{svg_file.stem}.stl"

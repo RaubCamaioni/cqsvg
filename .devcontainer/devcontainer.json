@@ -1,7 +1,7 @@
 {
     "name": "Mamba CadQuery",
     "build": {
-        "dockerfile": "Dockerfile" 
+        "dockerfile": "Dockerfile"
     },
     "customizations": {
         "vscode": {
@@ -20,5 +20,9 @@
         "source=/mnt/wslg,target=/mnt/wslg,type=bind,consistency=cached",
         "source=/usr/lib/wsl,target=/usr/lib/wsl,type=bind,consistency=cached"
     ],
-    "runArgs": ["--privileged", "--device=/dev/dxg", "--gpus=all"]
+    "runArgs": [
+        "--privileged",
+        "--device=/dev/dxg",
+        "--gpus=all"
+    ]
 }
